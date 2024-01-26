@@ -197,7 +197,6 @@ Executes another event based on how long the parent mechanic has been executing,
 
 - string expressionFormat;
   - Accepts the token `{0}` to stand in for the number of seconds since the parent mechanic began, as well as simple arithmetic and comparative operators, e.g. `"{0} > 4"`, `"{0} / 2 >= 3"`, `"{0} % 2 = 0"`.
-
 - MechanicEvent successEvent;
 - MechanicEvent failEvent;
   - Neither of the above two fields are mandatory; any not defined will be safely passed over.
