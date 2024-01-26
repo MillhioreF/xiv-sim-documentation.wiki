@@ -341,7 +341,7 @@ Defines a list of waypoints for the enemy executing this event to move between.
 
 - MovementPath path;
 - float interpolationTime;
- - Defines how long to interpolate between the current position and the starting position of the `MovementPath`.
+  - Defines how long to interpolate between the current position and the starting position of the `MovementPath`.
 
 ### SetEnemyBaseSpeed
 Modifies how fast the enemy executing this event can move while following the player with the highest enmity.
