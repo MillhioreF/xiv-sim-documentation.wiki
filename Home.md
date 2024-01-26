@@ -237,10 +237,8 @@ Spawns a copy of a mechanic for each defined target.
 
 - TargetingScheme targetingScheme;
 - string referenceMechanicName;
-
 - Vector2 position;
  - If not defined, defaults to `(0, 0)`.
-
 - float rotation;
 - bool isPositionRelative;
   - If true, the new mechanic will inherit the position of its parent before adding its own.
