@@ -124,7 +124,7 @@ Defines a mechanic in its entirety, containing both basic properties as well as 
   - If true, the mechanic's hitbox is impassable by players.
 - bool isTargeted;
   - If true, the mechanic accepts a `TargetingScheme` when being called and will be able to execute events based on the targets given.
-- float? followSpeed;
+- float followSpeed;
   - If defined, and a target is provided, the mechanic will follow the target at the defined speed.
 - CollisionShape collisionShape;
 - Vector4 collisionShapeParams;
@@ -134,7 +134,7 @@ Defines a mechanic in its entirety, containing both basic properties as well as 
   - If true, the mechanic will display an area of effect indicator on the field matching its `CollisionShape`.
 - float persistentTickInterval;
   - If the mechanic is persistent, defines how often its event will trigger.
-- float? persistentActivationDelay;
+- float persistentActivationDelay;
   - If the mechanic is persistent, defines how long it will remain dormant before beginning to trigger its event.
 - MechanicEvent mechanic;
 - MechanicEvent persistentMechanic;
