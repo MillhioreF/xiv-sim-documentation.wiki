@@ -32,7 +32,7 @@ Defines an if statement that changes which mechanic events to execute based on p
 True if player has the defined status effect(s).
 
 - string statusName;
-- List<string> statusNames;
+- List\<string\> statusNames;
 - bool checkAnyStatusInList;
   - If a List is defined, defaults to requiring all listed statuses unless this is true.
 
@@ -45,7 +45,7 @@ True if the player is defined as a target of the parent mechanic.
 ### CheckMultipleConditions
 True if any child conditions are met, or all conditions with the appropriate bool.
 
-- List<Condition> conditions;
+- List\<Condition\> conditions;
 - bool requireAll;
 
 ## MechanicEffect
@@ -140,7 +140,7 @@ Defines a mechanic in its entirety, containing both basic properties as well as 
 - MechanicEvent persistentMechanic;
 - string mechanicTag;
   - This is a free use string field, primarily intended to mark specific mechanics for the `ClearMechanicsWithTag` event.
-- List<int> staticTargetIds;
+- List\<int\> staticTargetIds;
   - Defines a list of target IDs that will persist through RNG events and reshuffling. Largely redundant due to the ability of mechanics to remember the `TargetingScheme` they were called with as well as create new ones on the fly.
 
 ## MechanicEvent
@@ -154,9 +154,9 @@ Applies an effect to all players inside the mechanic hitbox.
 - Condition condition;
   - If the condition is undefined or satisfied, `effect` or `effects` will be executed. If it is defined and unsatisfied, `failedConditionEffect` or `failedConditionEffects` will be executed instead.
 - MechanicEffect effect;
-- List<MechanicEffect> effects;
+- List\<MechanicEffect\> effects;
 - MechanicEffect failedConditionEffect;
-- List<MechanicEffect> failedConditionEffects;
+- List\<MechanicEffect\> failedConditionEffects;
   - None of the above four fields are mandatory; any not defined will be safely passed over.
 
 ### ApplyEffectToTargetOnly
@@ -165,16 +165,16 @@ Applies an effect to the target only, ignoring the mechanic's hitbox entirely.
 - Condition condition;
   - If the condition is undefined or satisfied, `effect` or `effects` will be executed. If it is defined and unsatisfied, `failedConditionEffect` or `failedConditionEffects` will be executed instead, if defined.
 - MechanicEffect effect;
-- List<MechanicEffect> effects;
+- List\<MechanicEffect\> effects;
 - MechanicEffect failedConditionEffect;
-- List<MechanicEffect> failedConditionEffects;
+- List\<MechanicEffect\> failedConditionEffects;
   - None of the above four fields are mandatory; any not defined will be safely passed over.
 
 ### CheckNumberOfPlayers
 Executes another event based on the number of players in the mechanic's hitbox.
 
 - string expressionFormat;
-  - Accepts the token `{0}` to stand in for the total number of players, as well as simple arithmetic and comparative operators, e.g. `"{0} > 4"`, `"{0} / 2 >= 3"`, `"{0} % 2 = 0"`.
+  - Accepts the token `{0}` to stand in for the total number of players, as well as simple arithmetic and comparative operators, e.g. `"{0} \> 4"`, `"{0} / 2 \>= 3"`, `"{0} % 2 = 0"`.
 - bool ignoreInvincible;
  - If true, players with raise immunity will not count towards the total.
 - Condition condition;
@@ -187,7 +187,7 @@ Executes another event based on the number of players in the mechanic's hitbox.
 `MechanicEvent`s can trigger other `MechanicEvent`s; this executes another event based on how many layers of recursion deep the parent mechanic is.
 
 - string expressionFormat;
-  - Accepts the token `{0}` to stand in for the mechanic depth, as well as simple arithmetic and comparative operators, e.g. `"{0} > 4"`, `"{0} / 2 >= 3"`, `"{0} % 2 = 0"`.
+  - Accepts the token `{0}` to stand in for the mechanic depth, as well as simple arithmetic and comparative operators, e.g. `"{0} \> 4"`, `"{0} / 2 \>= 3"`, `"{0} % 2 = 0"`.
 - MechanicEvent successEvent;
 - MechanicEvent failEvent;
   - Neither of the above two fields are mandatory; any not defined will be safely passed over.
@@ -196,7 +196,7 @@ Executes another event based on the number of players in the mechanic's hitbox.
 Executes another event based on how long the parent mechanic has been executing, in seconds.
 
 - string expressionFormat;
-  - Accepts the token `{0}` to stand in for the number of seconds since the parent mechanic began, as well as simple arithmetic and comparative operators, e.g. `"{0} > 4"`, `"{0} / 2 >= 3"`, `"{0} % 2 = 0"`.
+  - Accepts the token `{0}` to stand in for the number of seconds since the parent mechanic began, as well as simple arithmetic and comparative operators, e.g. `"{0} \> 4"`, `"{0} / 2 \>= 3"`, `"{0} % 2 = 0"`.
 - MechanicEvent successEvent;
 - MechanicEvent failEvent;
   - Neither of the above two fields are mandatory; any not defined will be safely passed over.
@@ -254,7 +254,7 @@ Spawns a copy of a mechanic for each defined target.
 Spawns one or multiple sets of tethers between specific player pairs.
 
 - string referenceTetherName;
-- List<int> tetherIndices;
+- List\<int\> tetherIndices;
   - An even amount of integers must be defined. Each set of two integers forms a tether pair; e.g. the list `{0, 1, 2, 3}` would tether index 0 and 1 of the `TargetingScheme` together, as well as tethering index 2 and 3 together. If the number of indices exceeds the length of the `TargetingScheme`, it will loop back around to the beginning.
 - TargetingScheme targetingScheme;
 - TargetingScheme targetingScheme2;
@@ -425,12 +425,12 @@ Halts further event execution in an `ExecuteMultipleEvents` list until the defin
 ### ExecuteMultipleEvents
 Executes a list of events in sequence.
 
-- List<MechanicEvent> events;
+- List\<MechanicEvent\> events;
 
 ### ExecuteMultipleEventsParallel
 Executes a list of events in parallel, bypassing any waits or delays.
 
-- List<MechanicEvent> events;
+- List\<MechanicEvent\> events;
 
 ### ExecuteRandomEvents
 Executes a number of events in parallel, selected randomly from the defined mechanic pool.
@@ -550,7 +550,7 @@ Spawns one of two new mechanics on the player as it is applied to them, dependin
 ### CompoundStatusEffect
 Combines the effect of multiple status effect types, allowing such combinations as a status that deals damage over time while spawning a mechanic when it expires. Note that the compounding only affects application effects, tick effects, and status expiration mechanics; variables global to all statuses, such as `statusName`, `duration` and `maxStacks`, are only read from the `CompoundStatusEffect` itself rather than its children.
 
-- List<StatusEffectData> statusEffectComponents;
+- List\<StatusEffectData\> statusEffectComponents;
 
 ## TargetingScheme
 Defines how a targeted mechanic picks its targets from among the players present.
@@ -583,14 +583,14 @@ Selects targets at random out of all eligible players.
 ### TargetSpecificPlayerIds
 Selects targets based on a defined list of IDs, with each player receiving their own integer ID starting from 0 and ascending. These IDs are randomized every time the simulator is started, but remain consistent throughout runtime unless a `ReshufflePlayerIds` event is run.
 
-- List<int> targetIds;
+- List\<int\> targetIds;
 - bool permuteUsingMechanic;
   - If true, the targets are shuffled based on mechanic RNG, allowing them to be reshuffled through a `ReshuffleMechanicRng` event without affecting player IDs.
 
 ### TargetSpecificPlayerIdsByClass
 Selects targets based on a defined list of IDs, further discriminating based on the role they selected when entering the simulator. 
 
-- List<int> targetIds;
+- List\<int\> targetIds;
 - PlayerClassType classType;
   - Valid options are currently `PlayerClassType.Tank`, `PlayerClassType.Healer`, and `PlayerClassType.Dps`.
 - bool invertCheck;
@@ -601,7 +601,7 @@ Selects targets based on a defined list of IDs, further discriminating based on 
 ### TargetSpecificProximityPlayers
 Selects targets based on their distance from the parent mechanic's center.
 
-- List<int> targetIds;
+- List\<int\> targetIds;
 - bool targetNthFurthest;
   - If true, the furthest players from the mechanic will be prioritized for targeting, rather than the closest players.
 - bool useWildChargeDistanceFormula;
@@ -623,7 +623,7 @@ Selects all players inside the parent mechanic's `CollisionArea`.
 ### UnionTargetingSchemes
 Combines the results of multiple `TargetingScheme`s into one, targeting all players from each.
 
-- List<TargetingScheme> targetingSchemes;
+- List\<TargetingScheme\> targetingSchemes;
 
 ### IntersectTargetingSchemes
 Selects targets that appear in both of two different `TargetingScheme`s.
@@ -676,7 +676,7 @@ Defines events that allow tethers to interact with the players they are attached
 Applies one or more effects to each tethered player.
 
 - MechanicEffect effect;
-- List<MechanicEffect> effects;
+- List\<MechanicEffect\> effects;
 
 ### CheckTetherLength
 Executes one of two events based on whether or not the tether's length is shorter than `maxDistance` but longer than `minDistance`.
@@ -734,4 +734,4 @@ Removes the tether from the later player in the tether's indices and attaches it
 ### ExecuteMultipleTetherEvents
 Executes a series of tether events one after the other.
 
-- List<TetherEvent> events;
+- List\<TetherEvent\> events;
