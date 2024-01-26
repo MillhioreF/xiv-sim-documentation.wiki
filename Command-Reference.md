@@ -176,9 +176,9 @@ Executes another event based on the number of players in the mechanic's hitbox.
 - string expressionFormat;
   - Accepts the token `{0}` to stand in for the total number of players, as well as simple arithmetic and comparative operators, e.g. `"{0} \> 4"`, `"{0} / 2 \>= 3"`, `"{0} % 2 = 0"`.
 - bool ignoreInvincible;
- - If true, players with raise immunity will not count towards the total.
+  - If true, players with raise immunity will not count towards the total.
 - Condition condition;
- - If defined, only players meeting the condition will count towards the total.
+  - If defined, only players meeting the condition will count towards the total.
 - MechanicEvent successEvent;
 - MechanicEvent failEvent;
   - Neither of the above two fields are mandatory; any not defined will be safely passed over.
